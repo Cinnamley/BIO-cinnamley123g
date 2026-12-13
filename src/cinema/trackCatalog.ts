@@ -138,7 +138,7 @@ export const TRACK_CATALOG: Record<string, TrackCatalogEntry> = {
     defaultDuration: CUSTOM_DURATION_SEC,
     audioFiles: [
       './media/MORETHANJUSTHYPERTRANCE.m4a',
-      './assets/aistudio/MORETHANJUSTHYPERTRANCE_a0f7948a.m4a',
+      './assets/profile/MORETHANJUSTHYPERTRANCE_a0f7948a.m4a',
     ],
     acts: CUSTOM_ACTS as ActDefinition[],
   },
@@ -199,7 +199,7 @@ export const TRACK_CATALOG: Record<string, TrackCatalogEntry> = {
     drawerTitle: 'looking for edge of ground — ep.custom 6 (collab)',
     drawerSub: 'collab non-canon · かめりあ ft. 初音ミク · 大地の閾を探して · click any line to seek',
     defaultDuration: EDGE_OF_GROUND_DURATION_SEC,
-    audioFiles: ['./assets/aistudio/Camellia_-__________-Looking_for_Edge_of_Ground-_dca339a5.m4a'],
+    audioFiles: ['./assets/profile/Camellia_-__________-Looking_for_Edge_of_Ground-_dca339a5.m4a'],
     acts: EDGE_OF_GROUND_ACTS as unknown as ActDefinition[],
   },
 };

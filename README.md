@@ -1,20 +1,11 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Cinnamley · Interactive bio
 
-# Run and deploy your AI Studio app
+A personal site built with React, Three.js and Vite.
 
-This contains everything you need to run your app locally.
+## Local development
 
-View your app in AI Studio: https://ai.studio/apps/cec8ca27-07c2-4df6-82e7-f1a9fd3d1eb3
+Install Node.js and run `npm install`, then `npm run dev`. Open http://localhost:3000.
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- `npm run lint` checks TypeScript.
+- `npm run build` builds the frontend.
+- `npm run build:byethost` prepares the PHP hosting bundle in `byethost_upload/`.

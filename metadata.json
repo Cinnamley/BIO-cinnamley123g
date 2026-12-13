@@ -1,8 +1,1 @@
-{
-  "name": "Remix Remix Remix Remix Remix test 3D BIO PREVIEW",
-  "description": "BIO-preview",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}
+{"name":"Cinnamley","description":"Interactive personal bio","requestFramePermissions":[],"majorCapabilities":[]}

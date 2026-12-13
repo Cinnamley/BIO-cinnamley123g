@@ -91,7 +91,7 @@ export function injectQuery(url, queryToInject) {
 `;
 
 /**
- * Hardens Vite 8 dev serving behind AI Studio's nginx reverse proxy:
+ * Hardens Vite 8 dev serving behind an nginx reverse proxy:
  * 1. Serves a clean no-WebSocket /@vite/client shim so HMR WS errors never occur.
  * 2. Sends Cache-Control: no-store on HTML and /src/* modules so restarts never
  *    leave browsers with stale module graphs (paired with
@@ -486,7 +486,7 @@ export default defineConfig(({ command }) => {
       hmr: false,
       ws: false,
       watch: {
-        ignored: ['**/byethost_upload/**', '**/dist/**', '**/.aistudio/**', '**/.dev_data/**'],
+        ignored: ['**/byethost_upload/**', '**/dist/**', '**/.dev_data/**'],
       },
     },
   };
