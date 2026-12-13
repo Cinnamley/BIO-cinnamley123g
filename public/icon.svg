@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="NEODITRONIX Observatory">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="44%" r="68%">
+      <stop offset="0%" stop-color="#22163b" />
+      <stop offset="56%" stop-color="#110b1f" />
+      <stop offset="100%" stop-color="#090611" />
+    </radialGradient>
+    <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7efff" stop-opacity="0.96" />
+      <stop offset="32%" stop-color="#d4a6f4" stop-opacity="0.58" />
+      <stop offset="72%" stop-color="#bfa77a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#090611" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ringLilac" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6ecff" stop-opacity="0.94" />
+      <stop offset="50%" stop-color="#d4a6f4" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#bfa77a" stop-opacity="0.62" />
+    </linearGradient>
+    <linearGradient id="ringBrass" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfa77a" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#d4a6f4" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#f4edff" stop-opacity="0.22" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
+  <circle cx="256" cy="256" r="196" fill="url(#coreHalo)" opacity="0.55" />
+
+  <!-- Outer Celestial Meridian -->
+  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#ringBrass)" stroke-width="4" stroke-dasharray="10 10" opacity="0.7" />
+  <circle cx="256" cy="256" r="126" fill="none" stroke="url(#ringLilac)" stroke-width="5.5" opacity="0.88" />
+
+  <!-- Tilted Orbital Rings -->
+  <ellipse cx="256" cy="256" rx="176" ry="64" transform="rotate(-28 256 256)" fill="none" stroke="url(#ringLilac)" stroke-width="5.5" opacity="0.92" />
+  <ellipse cx="256" cy="256" rx="176" ry="64" transform="rotate(32 256 256)" fill="none" stroke="url(#ringBrass)" stroke-width="3.5" opacity="0.72" />
+
+  <!-- Center 4-Point Observatory Star -->
+  <path
+    d="M256 128 C264 214 298 248 384 256 C298 264 264 298 256 384 C248 298 214 264 128 256 C214 248 248 214 256 128 Z"
+    fill="#f6eeff"
+  />
+  <circle cx="256" cy="256" r="24" fill="#0d081a" stroke="#d4a6f4" stroke-width="5" />
+  <circle cx="256" cy="256" r="9" fill="#f7efff" />
+
+  <!-- Accent Orbit Nodes -->
+  <circle cx="386" cy="186" r="10" fill="#f6eeff" />
+  <circle cx="128" cy="326" r="8" fill="#bfa77a" />
+  <circle cx="348" cy="350" r="6" fill="#d4a6f4" />
+</svg>

@@ -1,0 +1,59 @@
+# ByetHost / Apache PHP Hosting Configuration
+DirectoryIndex index.php index.html
+Options -Indexes
+
+# Block direct HTTP access to internal template, SQL schema, and PHP config
+<FilesMatch "^(app\.html|schema\.sql|config\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
+  AddType application/manifest+json .webmanifest
+  AddType text/css .css
+  AddType audio/mp4 .m4a
+  AddType audio/mpeg .mp3
+  AddType audio/ogg .ogg
+  AddType font/woff .woff
+  AddType font/ttf .ttf
+  AddType image/jpeg .jpg .jpeg
+  AddType image/webp .webp
+  AddType image/gif .gif
+  AddType image/png .png
+  AddType image/svg+xml .svg
+  AddType image/x-icon .ico
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType application/manifest+json "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/gif "access plus 30 days"
+  ExpiresByType font/woff "access plus 30 days"
+  ExpiresByType font/ttf "access plus 30 days"
+  ExpiresByType audio/mp4 "access plus 30 days"
+  ExpiresByType audio/mpeg "access plus 30 days"
+  ExpiresByType audio/ogg "access plus 30 days"
+</IfModule>
+
+<FilesMatch "^(sw\.js|registerSW\.js|manifest\.webmanifest)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

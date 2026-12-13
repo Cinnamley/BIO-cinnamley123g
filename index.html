@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NEODITRONIX Observatory — 2.5D Story Demo &amp; Bio</title>
+    <meta
+      name="description"
+      content="Explore the NEODITRONIX Observatory 2.5D Story Demo with multi-layer parallax rooms, synced kinetic lyrics, Cast Archive, and optional 3D stage."
+    />
+    <meta name="theme-color" content="#d4a6f4" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NEODITRONIX" />
+
+    <!-- OpenGraph / Discord / Messenger / Facebook Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NEODITRONIX Observatory" />
+    <meta property="og:title" content="NEODITRONIX Observatory — 2.5D Story Demo &amp; Bio" />
+    <meta
+      property="og:description"
+      content="Explore the NEODITRONIX Observatory 2.5D Story Demo with multi-layer parallax rooms, synced kinetic lyrics, Cast Archive, and optional 3D stage."
+    />
+    <meta property="og:image" content="./media/og-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NEODITRONIX Observatory 2.5D Story Demo key visual artwork" />
+
+    <!-- Twitter / X Summary Large Image Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NEODITRONIX Observatory — 2.5D Story Demo &amp; Bio" />
+    <meta
+      name="twitter:description"
+      content="Explore the NEODITRONIX Observatory 2.5D Story Demo with multi-layer parallax rooms, synced kinetic lyrics, Cast Archive, and optional 3D stage."
+    />
+    <meta name="twitter:image" content="./media/og-preview.jpg" />
+
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Thai:wght@400;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Thai:wght@400;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <style>
+      html,
+      body,
+      #root {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: #090611;
+        color: #efe8f7;
+        overflow: hidden;
+      }
+    </style>
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "NEODITRONIX Observatory",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "description": "Interactive 2.5D Story Diorama & Observatory bio showcase with multi-layer parallax rooms, synced kinetic typography, Mini Pixel Companion, and Cast & Keepsake Archive.",
+        "image": "./media/og-preview.jpg",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var bootErrors = [];
+        var shown = false;
+        var retried = false;
+        function isAppScriptTarget(target) {
+          if (!target || target.tagName !== 'SCRIPT') return false;
+          var src = String(target.src || target.getAttribute('src') || '');
+          if (!src) return false;
+          return src.indexOf('/src/main') !== -1 || src.indexOf('/assets/') !== -1 || src.indexOf('main.tsx') !== -1;
+        }
+        function renderBootFallback(reason) {
+          if (shown) return;
+          var root = document.getElementById('root');
+          if (!root || root.childElementCount > 0) return;
+          shown = true;
+          var detail = reason || bootErrors[0] || 'Module failed to initialize.';
+          root.innerHTML =
+            '<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#090611;color:#efe8f7;font-family:ui-monospace,SFMono-Regular,monospace;">' +
+            '<div style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.8;">Stage failed to boot</div>' +
+            '<div id="__boot_err_detail" style="max-width:460px;font-size:12px;color:#d4a6f4;opacity:0.9;word-break:break-word;"></div>' +
+            '<button type="button" onclick="window.location.reload()" style="border:1px solid rgba(212,166,244,0.45);background:#1a1428;color:#f6eeff;padding:8px 16px;border-radius:6px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;">Reload stage</button>' +
+            '</div>';
+          var el = document.getElementById('__boot_err_detail');
+          if (el) el.textContent = String(detail).slice(0, 260);
+        }
+        window.addEventListener('error', function (ev) {
+          var root = document.getElementById('root');
+          if (root && root.childElementCount > 0) return;
+          var target = ev && ev.target;
+          var isAppScript = isAppScriptTarget(target);
+          var hasRuntimeError = !!(ev && (ev.message || ev.error));
+          if (!isAppScript && !hasRuntimeError) return;
+          var msg = (ev && (ev.message || (ev.error && ev.error.message))) || 'Script load error';
+          if (msg.indexOf('WebSocket') !== -1 || msg.indexOf('@vite/client') !== -1) return;
+          if (isAppScript && !retried) {
+            retried = true;
+            try {
+              var retryScript = document.createElement('script');
+              retryScript.type = 'module';
+              retryScript.src = '/src/main.tsx?retry=' + Date.now();
+              document.body.appendChild(retryScript);
+              return;
+            } catch (_) {}
+          }
+          bootErrors.push(msg);
+          setTimeout(function () { renderBootFallback(msg); }, 4500);
+        }, true);
+        window.addEventListener('unhandledrejection', function (ev) {
+          var root = document.getElementById('root');
+          if (root && root.childElementCount > 0) return;
+          var r = ev && ev.reason;
+          var msg = (r && r.message) ? r.message : String(r || 'Unhandled promise rejection');
+          if (msg.indexOf('WebSocket') !== -1 || msg.indexOf('play()') !== -1 || msg.indexOf('AbortError') !== -1) return;
+          bootErrors.push(msg);
+          setTimeout(function () { renderBootFallback(msg); }, 4500);
+        });
+        setTimeout(function () {
+          renderBootFallback(bootErrors[0] || 'Timed out waiting for stage modules.');
+        }, 22000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
